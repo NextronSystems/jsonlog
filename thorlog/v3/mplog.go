@@ -24,7 +24,7 @@ func init() { AddLogObjectType(typeDetectionAdd, &DetectionAddEntry{}) }
 func NewDetectionAddEntry(t time.Time, threat string, detected KeyValueList) *DetectionAddEntry {
 	return &DetectionAddEntry{
 		ObjectHeader: jsonlog.ObjectHeader{
-			Type: "DETECTION_ADD MPLog entry",
+			Type: typeDetectionAdd,
 		},
 		Time:       t,
 		ThreatName: threat,
@@ -106,7 +106,7 @@ func init() { AddLogObjectType(typeEmsDetection, &EmsDetectionEntry{}) }
 func NewEmsDetection(timestamp time.Time, threatName string, pid int) *EmsDetectionEntry {
 	return &EmsDetectionEntry{
 		ObjectHeader: jsonlog.ObjectHeader{
-			Type: "EMS detection MPLog entry",
+			Type: typeEmsDetection,
 		},
 		Time:       timestamp,
 		ThreatName: threatName,

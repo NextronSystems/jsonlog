@@ -12,7 +12,7 @@ type DetectionAddEntry struct {
 
 	Time       time.Time    `json:"time" textlog:"time"`
 	ThreatName string       `json:"threat_name" textlog:"threat_name"`
-	Detected   KeyValueList `json:"detected" textlog:",expand"`
+	Detected   KeyValueList `json:"detected" textlog:"detected"`
 }
 
 func (DetectionAddEntry) observed() {}

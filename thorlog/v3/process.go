@@ -48,7 +48,7 @@ type ProcessInfo struct {
 
 	Handles []ProcessHandle `json:"handles" textlog:"handles,expand"`
 
-	Threads []Thread `json:"threads" textlog:"threads,expand"`
+	Threads []Thread `json:"threads"`
 
 	Sections Sections `json:"sections,omitempty" textlog:"-"`
 }

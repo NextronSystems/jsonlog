@@ -10,14 +10,14 @@ type LinuxKernelModule struct {
 	IncludedInKernel bool `json:"included_in_kernel" textlog:"included_in_kernel"`
 
 	Refcount   int          `json:"ref_count"`
-	UsedBy     StringList   `json:"used_by"`
+	UsedBy     StringList   `json:"used_by" jsonschema:"nullable"`
 	Version    string       `json:"version"`
 	Parameters KeyValueList `json:"parameters,omitempty" textlog:"parameters,omitempty"`
 	// Current load state of the module: "Live", "Loading", or "Unloading" (from /proc/modules)
 	LoadState string `json:"load_state,omitempty"`
 
-	File        *File      `json:"file" textlog:"file,expand,omitempty"`
-	Description StringList `json:"description" textlog:"description"`
+	File        *File      `json:"file" textlog:"file,expand,omitempty" jsonschema:"nullable"`
+	Description StringList `json:"description" textlog:"description" jsonschema:"nullable"`
 	Author      string     `json:"author" textlog:"author"`
 
 	// Indicates if this module was found in /proc/modules (currently loaded modules)

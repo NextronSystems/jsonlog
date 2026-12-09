@@ -8,7 +8,7 @@ import "github.com/NextronSystems/jsonlog"
 type Issue struct {
 	// Affected is the path to the substructure that is related to the issue.
 	// If the issue can't be related to a specific substructure, this may be null.
-	Affected *jsonlog.Reference `json:"affected" textlog:"affected"`
+	Affected *jsonlog.Reference `json:"affected" textlog:"affected" jsonschema:"nullable"`
 	// Category is a human-readable description of the issue category.
 	Category string `json:"category" textlog:"category"`
 	// Description is a human-readable description of the issue.

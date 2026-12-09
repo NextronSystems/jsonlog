@@ -145,6 +145,9 @@ func main() {
 	}
 
 	flatten(logEventSchema.Definitions[entry], logEventSchema.Definitions)
+	for _, definition := range logEventSchema.Definitions {
+		hoistNullableDescriptions(definition)
+	}
 	prune(&logEventSchema)
 
 	encoder := json.NewEncoder(os.Stdout)
@@ -178,6 +181,22 @@ func flatten(schema *jsonschema.Schema, definitions jsonschema.Definitions) {
 	}
 	for _, subschema := range schema.OneOf {
 		flatten(subschema, definitions)
+	}
+}
+
+// hoistNullableDescriptions moves the description of each nullable property back to the property.
+//
+// For a field tagged with jsonschema:"nullable", the reflector wraps the property schema, including
+// its description, into oneOf: [property, {"type": "null"}]. Without this function, the description
+// would describe only the non-null alternative, and tools that read it from the property would
+// find nothing.
+func hoistNullableDescriptions(definition *jsonschema.Schema) {
+	for pair := definition.Properties.Oldest(); pair != nil; pair = pair.Next() {
+		property := pair.Value
+		if len(property.OneOf) == 2 && property.OneOf[1].Type == "null" && property.Description == "" {
+			wrapped := property.OneOf[0]
+			property.Description, wrapped.Description = wrapped.Description, ""
+		}
 	}
 }
 

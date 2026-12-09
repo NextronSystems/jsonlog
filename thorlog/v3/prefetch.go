@@ -21,9 +21,9 @@ import (
 type PrefetchInfo struct {
 	jsonlog.ObjectHeader
 	Executable     *File          `json:"executable" textlog:"executable,expand"`
-	ExecutionTimes ExecutionTimes `json:"execution_times" textlog:",expand"`
+	ExecutionTimes ExecutionTimes `json:"execution_times" textlog:",expand" jsonschema:"nullable"`
 	ExecutionCount int            `json:"execution_count" textlog:"execution_count"`
-	AccessedFiles  []string       `json:"accessed_files" textlog:"-"`
+	AccessedFiles  []string       `json:"accessed_files" textlog:"-" jsonschema:"nullable"`
 }
 
 func (PrefetchInfo) observed() {}

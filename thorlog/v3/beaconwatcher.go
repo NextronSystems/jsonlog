@@ -17,7 +17,7 @@ type NetworkConnectingThread struct {
 	Process  *Process `json:"process" textlog:",expand"`
 
 	CallbackInterval time.Duration      `json:"callback_interval" textlog:"callback_interval"`
-	Connections      NetworkConnections `json:"connections" textlog:"connections"`
+	Connections      NetworkConnections `json:"connections" textlog:"connections" jsonschema:"nullable"`
 }
 
 func (NetworkConnectingThread) observed() {}

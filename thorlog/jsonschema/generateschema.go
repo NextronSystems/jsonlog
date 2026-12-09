@@ -12,9 +12,17 @@ import (
 	"github.com/NextronSystems/jsonlog"
 	"github.com/NextronSystems/jsonlog/thorlog/v3"
 	_ "github.com/NextronSystems/jsonlog/thorlog/v3/audittrail"
+	"github.com/google/uuid"
 	"github.com/invopop/jsonschema"
 	orderedmap "github.com/wk8/go-ordered-map/v2"
 )
+
+var predefinedSchemas = map[reflect.Type]jsonschema.Schema{
+	reflect.TypeFor[uuid.UUID](): {
+		Type:   "string",
+		Format: "uuid",
+	},
+}
 
 var objectType = reflect.TypeOf((*jsonlog.Object)(nil)).Elem()
 
@@ -35,6 +43,9 @@ func makeObjectSchema() (mainEntry string, defs map[string]*jsonschema.Schema) {
 	slices.Sort(objectTypeNames)
 
 	reflector.Mapper = func(r reflect.Type) *jsonschema.Schema {
+		if schema, ok := predefinedSchemas[r]; ok {
+			return &schema
+		}
 		if r.Kind() == reflect.Interface {
 			if r.Implements(objectType) {
 				// r is an interface that implements jsonlog.Object.

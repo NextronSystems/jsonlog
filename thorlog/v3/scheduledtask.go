@@ -26,7 +26,7 @@ type ScheduledTask struct {
 	// Commands executed when this scheduled task activates. Commands each include both image and arguments.
 	Commands []ScheduledTaskCommand `json:"commands" textlog:",expand"`
 	// COM Handlers (as GUIDs) invoked when this scheduled task activates.
-	ComHandlers StringList `json:"com_handlers,omitempty" textlog:"com_handler,expand,omitempty"`
+	ComHandlers StringList `json:"com_handlers,omitempty" textlog:"com_handlers,omitempty"`
 
 	// Whether the scheduled task is active.
 	Enabled bool `json:"enabled" textlog:"enabled"`

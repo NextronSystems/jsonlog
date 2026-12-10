@@ -177,7 +177,7 @@ func (a Ancestors) MarshalTextLog(t jsonlog.TextlogFormatter) jsonlog.TextlogEnt
 
 type Derivative struct {
 	// Via is a reference to the field that contains a link to Object.
-	Via *jsonlog.Reference `json:"via"`
+	Via *jsonlog.Reference `json:"via" jsonschema:"nullable"`
 	// Object is the object that is derived from the assessment's Subject.
 	Object ObservedObject `json:"object" textlog:",expand"`
 }

@@ -34,9 +34,9 @@ type EBPFProgram struct {
 	// when the program was loaded.
 	Size uint64 `textlog:"size" json:"size"`
 	// Maps used by this program
-	Maps []string `json:"maps"`
+	Maps []string `json:"maps" jsonschema:"nullable"`
 	// Functions declared by this program
-	Functions []string `json:"functions"`
+	Functions []string `json:"functions" jsonschema:"nullable"`
 	// Timestamp when this program was loaded
 	LoadTime time.Time `textlog:"load_time" json:"load_time"`
 	// RAM locked by this eBPF program

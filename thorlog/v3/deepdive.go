@@ -11,7 +11,7 @@ type DeepDiveChunk struct {
 
 	ChunkOffset HexNumber   `json:"chunk_offset" textlog:"chunk_offset"`
 	ChunkEnd    HexNumber   `json:"chunk_end" textlog:"chunk_end"`
-	Content     *SparseData `json:"content" textlog:"content,expand"`
+	Content     *SparseData `json:"content" textlog:"content,expand" jsonschema:"nullable"`
 
 	// BeaconConfig contains information about a Cobalt Strike Beacon if the file contains one.
 	BeaconConfig *BeaconConfig `json:"beacon_config,omitempty" textlog:"beacon,expand,omitempty"`

@@ -31,7 +31,7 @@ type ProcessInfo struct {
 	Cmdline string `json:"command" textlog:"command"`
 	User    string `json:"owner" textlog:"owner"`
 
-	Image *File `json:"image" textlog:"image,expand"`
+	Image *File `json:"image" textlog:"image,expand" jsonschema:"nullable"`
 
 	ParentInfo struct {
 		Pid         int32  `json:"pid" textlog:"ppid"`
@@ -46,9 +46,9 @@ type ProcessInfo struct {
 
 	ProcessConnections `textlog:",expand"`
 
-	Handles []ProcessHandle `json:"handles" textlog:"handles,expand"`
+	Handles []ProcessHandle `json:"handles" textlog:"handles,expand" jsonschema:"nullable"`
 
-	Threads []Thread `json:"threads"`
+	Threads []Thread `json:"threads" jsonschema:"nullable"`
 
 	Sections Sections `json:"sections,omitempty" textlog:"-"`
 }

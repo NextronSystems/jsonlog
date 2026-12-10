@@ -18,16 +18,16 @@ type ScanInfo struct {
 	jsonlog.ObjectHeader
 
 	Versions  VersionInfo        `json:"versions" textlog:",expand"`
-	Arguments SpaceSeparatedList `json:"arguments" textlog:"arguments"`
+	Arguments SpaceSeparatedList `json:"arguments" textlog:"arguments" jsonschema:"nullable"`
 	ScanID    string             `json:"scan_id" textlog:"scan_id"`
 	ThorDir   string             `json:"thor_dir" textlog:"thor_dir"`
 	User      string             `json:"user" textlog:"user"`
 	Elevated  bool               `json:"elevated" textlog:"elevated"`
 
-	Outputs []ScannerOutput `json:"outputs"`
+	Outputs []ScannerOutput `json:"outputs" jsonschema:"nullable"`
 
-	ActiveModules  StringList `json:"active_modules" textlog:"active_modules"`
-	ActiveFeatures StringList `json:"active_features" textlog:"active_features"`
+	ActiveModules  StringList `json:"active_modules" textlog:"active_modules" jsonschema:"nullable"`
+	ActiveFeatures StringList `json:"active_features" textlog:"active_features" jsonschema:"nullable"`
 
 	Threads int `json:"threads" textlog:"threads"`
 
@@ -38,7 +38,7 @@ type ScanInfo struct {
 
 	License LicenseInfo `json:"license" textlog:"license,expand"`
 
-	FpFilters []string `json:"fp_filters"`
+	FpFilters []string `json:"fp_filters" jsonschema:"nullable"`
 }
 
 const typeScanInfo = "THOR invocation information"

@@ -19,9 +19,9 @@ type HostInfo struct {
 	Memory      Memory          `json:"memory" textlog:"memory"`
 	Timezone    string          `json:"timezone" textlog:"timezone"`
 	Language    string          `json:"language" textlog:"language"`
-	Interfaces  []InterfaceInfo `json:"interfaces" textlog:",expand"`
+	Interfaces  []InterfaceInfo `json:"interfaces" textlog:",expand" jsonschema:"nullable"`
 	SystemType  SystemType      `json:"system_type" textlog:"system_type"`
-	MountPoints []MountInfo     `json:"mount_points"`
+	MountPoints []MountInfo     `json:"mount_points" jsonschema:"nullable"`
 }
 
 const typeHostInfo = "system information"

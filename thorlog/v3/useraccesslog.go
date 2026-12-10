@@ -72,7 +72,7 @@ type UALEntry struct {
 	// ClientName. Usually unset.
 	ClientName string `json:"client_name,omitempty" textlog:"client_name,omitempty"`
 	// AccessesByDay is a map of the number of accesses per day of the year.
-	AccessesByDay map[int]uint16 `json:"accesses_by_day" textlog:"-"`
+	AccessesByDay map[int]uint16 `json:"accesses_by_day" textlog:"-" jsonschema:"nullable"`
 }
 
 const typeUALEntry = "User Access Log Entry"

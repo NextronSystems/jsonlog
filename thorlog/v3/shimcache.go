@@ -10,7 +10,7 @@ type ShimCacheEntry struct {
 	jsonlog.ObjectHeader
 
 	Timestamp time.Time `json:"timestamp" textlog:"timestamp"`
-	ExecFlag  *bool     `json:"exec_flag" textlog:"exec_flag,omitempty"`
+	ExecFlag  *bool     `json:"exec_flag" textlog:"exec_flag,omitempty" jsonschema:"nullable"`
 	Path      string    `json:"path" textlog:"path"`
 }
 

@@ -8,7 +8,7 @@ type NetworkShare struct {
 	jsonlog.ObjectHeader
 	Name        string     `json:"name" textlog:"share_name"`
 	Path        string     `json:"path" textlog:"path"`
-	Permissions AclEntries `json:"permissions" textlog:"share_perms,omitempty"`
+	Permissions AclEntries `json:"permissions" textlog:"share_perms,omitempty" jsonschema:"nullable"`
 }
 
 func (NetworkShare) observed() {}

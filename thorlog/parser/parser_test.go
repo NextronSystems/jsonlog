@@ -188,6 +188,58 @@ func TestParseEvent(t *testing.T) {
 				LogVersion: "v3.0.0",
 			},
 		},
+		{
+			"JsonV3NewerMinorVersion",
+			`{"type":"THOR assessment","meta":{"time":"2024-09-24T14:18:46.190394329+02:00","level":"Alert","module":"Test","scan_id":"abdc","event_id":"abdas","hostname":"aserarsd","meta_field_from_v3_99":"x"},
+"message":"This is a test assessment","subject":{"type":"Windows service","service_name":"svc","subject_field_from_v3_99":"x"},"score":70,"reasons":null,"reason_count":0,
+"ancestors":[{"object":{"type":"at job","ancestor_field_from_v3_99":"x"},"distance":1,"top_level":false}],"derivatives":[{"object":{"type":"at job","derivative_field_from_v3_99":"x"}}],"event_field_from_v3_99":{"nested":1},"log_version":"v3.99.0"}`,
+			&thorlog.Assessment{
+				ObjectHeader: jsonlog.ObjectHeader{
+					Type: "THOR assessment",
+				},
+				Meta: thorlog.LogEventMetadata{
+					Time:   mustTime("2024-09-24T14:18:46.190394329+02:00"),
+					Lvl:    common.Alert,
+					Mod:    "Test",
+					ScanID: "abdc",
+					GenID:  "abdas",
+					Source: "aserarsd",
+					// meta_field_from_v3_99 is unknown to this version and gets dropped
+				},
+				Text: "This is a test assessment",
+				Subject: &thorlog.WindowsService{
+					LogObjectHeader: thorlog.LogObjectHeader{
+						Type: "Windows service",
+					},
+					ServiceName: "svc",
+					// subject_field_from_v3_99 is unknown to this version and gets dropped
+				},
+				Score: 70,
+				Ancestors: thorlog.Ancestors{
+					{
+						Object: &thorlog.AtJob{
+							ObjectHeader: jsonlog.ObjectHeader{
+								Type: "at job",
+							},
+							// ancestor_field_from_v3_99 is unknown to this version and gets dropped
+						},
+						Distance: 1,
+					},
+				},
+				Derivatives: []thorlog.Derivative{
+					{
+						Object: &thorlog.AtJob{
+							ObjectHeader: jsonlog.ObjectHeader{
+								Type: "at job",
+							},
+							// derivative_field_from_v3_99 is unknown to this version and gets dropped
+						},
+					},
+				},
+				LogVersion: "v3.99.0",
+				// event_field_from_v3_99 is unknown to this version and gets dropped
+			},
+		},
 	} {
 		t.Run(testcase.name, func(t *testing.T) {
 			event, err := ParseEvent([]byte(testcase.rawEvent))

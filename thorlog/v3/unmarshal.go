@@ -1,7 +1,6 @@
 package thorlog
 
 import (
-	"bytes"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -114,9 +113,7 @@ func (e *EmbeddedObject) UnmarshalJSON(data []byte) error {
 	}
 	object := reflect.New(reflect.TypeOf(objectBlank).Elem()).Interface().(jsonlog.Object)
 
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(object)
+	err = json.Unmarshal(data, object)
 	if err != nil {
 		return err
 	}

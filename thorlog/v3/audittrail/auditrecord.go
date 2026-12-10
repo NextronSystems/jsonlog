@@ -15,6 +15,10 @@ import (
 // Audit records are written regardless of whether THOR reported anything about the
 // object. Audit records are written to the audit trail and not
 // to THOR's regular output.
+//
+// To avoid cluttering the audit trail, very common objects such as log lines
+// or registry values only get a record if they have Reasons or if other
+// objects were derived from them.
 type AuditRecord struct {
 	jsonlog.ObjectHeader
 
@@ -22,13 +26,12 @@ type AuditRecord struct {
 	ID string `json:"id"`
 	// Object is the object that THOR observed.
 	Object thorlog.ObservedObject `json:"object"`
-	// Times contains the timestamps that are associated with the Object.
-	// This is a list of all timestamps found anywhere in the Object.
-	// It is guaranteed that Times is not empty:
-	// if the object does not contain any timestamps, the time at which the Object
-	// was scanned is listed.
+	// Times contains the timestamps found in the Object, keyed by a label (e.g. MODIFIED, CREATED).
+	// Times is never empty: if no timestamp is found, it contains a single
+	// OBSERVED entry with the time at which the record was written.
 	Times map[string]time.Time `json:"timestamps"`
-	// Reasons describes the indicators that THOR found for the Object.
+	// Reasons describes the indicators with a positive score that THOR found for the Object.
+	// False positive indicators, which have a negative score, are not included.
 	Reasons []thorlog.Reason `json:"reasons" jsonschema:"nullable"`
 	// References points to the other audit records that the Object is related to.
 	References []AuditReference `json:"references" jsonschema:"nullable"`

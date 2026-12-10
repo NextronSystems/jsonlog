@@ -19,9 +19,10 @@ THOR has two separate log formats:
 
   Each assessment contains all information necessary to understand it.
   As a consequence, the same object can appear in many assessments.
-- The **audit trail** contains an _audit record_ for each _object_ that THOR observed, suspicious or not.
+- The **audit trail** contains an _audit record_ for each _object_ that THOR observed, suspicious or not,
+  with a few [exceptions](#audit-trail-entry-types).
   Unlike an assessment, an audit record has no overall score.
-  Its `reasons` field lists the indicators that matched on the object, if any.
+  Its `reasons` field lists the indicators with a positive score that matched on the object, if any.
   Related objects each get their own audit record, and the `references` field links these records by ID.
 
   The records form a graph that you can walk in either direction,
@@ -100,6 +101,14 @@ The object types contained in the audit trail are `THOR audit record` and `THOR 
   `THOR message` events.
 
 Both audit records and audit messages are together called _audit entries_.
+
+Audit records have two limitations:
+
+- To avoid cluttering the audit trail, very common objects such as log lines or registry values only get
+  a record if they have reasons or if other objects were derived from them.
+  A missing record therefore does not mean that THOR did not scan the object.
+- `reasons` only lists indicators with a positive score, as in a THOR log assessment.
+  False positive indicators, which have a negative score, are not listed.
 
 ## Library Usage
 

@@ -14,7 +14,7 @@ import (
 	_ "github.com/NextronSystems/jsonlog/thorlog/v3/audittrail"
 	"github.com/google/uuid"
 	"github.com/invopop/jsonschema"
-	orderedmap "github.com/wk8/go-ordered-map/v2"
+	orderedmap "github.com/pb33f/ordered-map/v2"
 )
 
 var predefinedSchemas = map[reflect.Type]jsonschema.Schema{
